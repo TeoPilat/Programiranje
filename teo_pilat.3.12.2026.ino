@@ -4,7 +4,7 @@
 #define tipkalo1 2
 #define tipkalo2 3
   
-  
+byte rezimRada;
 bool stanjeTipkala1;
 bool stanjeTipkala2;
 
@@ -29,27 +29,18 @@ void loop(){
   stanjeTipkala1=digitalRead(tipkalo1);
   stanjeTipkala2=digitalRead(tipkalo2);
   
-  Serial.print("Tipkalo 1: ");
+  Serial.print("Tipkalo IZBOR: ");
   Serial.println(stanjeTipkala1);
   
-  Serial.print("Tipkalo 2: ");
+  Serial.print("Tipkalo RESET: ");
   Serial.println(stanjeTipkala2);
   
-  if (stanjeTipkala1 == LOW && stanjeTipkala2 == LOW){
-   digitalWrite(crvenaLED, LOW);
-   digitalWrite(zutaLED, LOW);
-   digitalWrite(zelenaLED, HIGH);  
-  } else if (stanjeTipkala1 == LOW || stanjeTipkala2 == LOW){
-   digitalWrite(crvenaLED, LOW);
-   digitalWrite(zutaLED, HIGH);
-   digitalWrite(zelenaLED, LOW);
-   Serial.println("UPOZORENJE");
-  } else {
-   digitalWrite(crvenaLED, HIGH);
-   digitalWrite(zutaLED, LOW);
-   digitalWrite(zelenaLED, LOW);
-   Serial.println("ALARM!");
+  if (stanjeTipkala == LOW){
+    rezimRada=0;
   }
-  
+  if (stanjeTipkala1==LOW){
+    rezimRada= (rezimRada + 1) %4 o
+
+  }
   delay(250);
   }
