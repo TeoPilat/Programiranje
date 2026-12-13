@@ -45,16 +45,18 @@ void loop(){
   }
  }
   if (stanjetipkalo2 == LOW){
-    for (byte
+    for (byte i = 1; i <= 5; i++) {
+      Serial.print("Alarm impuls: ");
+      Serial.print(i);
+      Serial.println(" / 5");
 
+      digitalWrite(crvenaLED, HIGH);
+      digitalWrite(zutaLED, HIGH);
+      delay(vrijeme2);
 
+      digitalWrite(crvenaLED, LOW);
+      digitalWrite(zutaLED, LOW);
+      delay(vrijeme2);
+    }
   }
-
-
-
-
-
-
-
-
 }
